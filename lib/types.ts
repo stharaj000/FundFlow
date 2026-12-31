@@ -18,11 +18,13 @@ export interface ProductDetail {
 }
 
 export interface PaymentRequestData {
+    name: string;
     return_url: string;
     website_url: string;
     amount: string;
     transactionId: string;
     productName: string;
+    message: string;
 
     customer_info?: CustomerInfo;
 
@@ -33,3 +35,11 @@ export interface PaymentRequestData {
     merchant_username?: string;
     merchant_extra?: string;
 }
+
+
+export enum PaymentStatus {
+    PENDING = "PENDING",
+    COMPLETED = "COMPLETD",
+    FAILED = "FAILED",
+}
+

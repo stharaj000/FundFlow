@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { PaymentStatus } from "@/lib/types";
 const { Schema, Document } = mongoose;
 
 export interface IPaymentSchema extends Document {
@@ -10,6 +11,8 @@ export interface IPaymentSchema extends Document {
     createdAt?: Date;
     updatedAt?: Date;
     done?: boolean;
+    paymentStatus: PaymentStatus;
+    khaltiPidx: string;
 
 }
 
@@ -22,10 +25,26 @@ const PaymentSchema = new Schema<IPaymentSchema>({
     createdAt: { type: Date, default: Date.now },
     updatedAt: { type: Date, default: Date.now },
     done: { type: Boolean, default: false },
+    paymentStatus: {
+        type: String,
+        enum: Object.values(PaymentStatus),
+        default: PaymentStatus.PENDING,
+    },
+    khaltiPidx: {
+        type: String,
+    },
+
+
 });
 
 
-export default mongoose.model<IPaymentSchema>('Payment', PaymentSchema);
+const Payment =
+    mongoose.models.Payment ||
+    mongoose.model<IPaymentSchema>(
+        "Payment",
+        PaymentSchema
+    );
 
+export default Payment;
 
 
